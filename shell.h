@@ -9,7 +9,9 @@
 #include <sys/wait.h>
 
 extern char **environ;
+#define MAX_ARGS 1024
 
+void split_line(char *line, char **args);
 int run_command(char **args, char *name, int count);
 
 #endif /* SHELL_H */

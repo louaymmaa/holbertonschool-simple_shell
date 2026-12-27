@@ -11,8 +11,8 @@ int main(int ac, char **av)
 {
 	char *line = NULL;
 	size_t len = 0;
-	char *args[2];
-	int count = 0, status = 0;
+	char *args[MAX_ARGS];
+	int i, count = 0, status = 0;
 
 	(void)ac;
 	while (1)
@@ -22,8 +22,11 @@ int main(int ac, char **av)
 		if (getline(&line, &len, stdin) == -1)
 			break;
 		count++;
-		args[0] = strtok(line, " \t\n");
-		args[1] = NULL;
+		i = 0;
+		args[i] = strtok(line, " \t\n");
+		while (args[i] != NULL && i < MAX_ARGS - 1)
+			args[++i] = strtok(NULL, " \t\n");
+		args[i] = NULL;
 		if (args[0] == NULL)
 			continue;
 		status = run_command(args, av[0], count);
