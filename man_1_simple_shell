@@ -1,1 +1,12 @@
-this is the manual
+.TH HSH 1
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B hsh
+.SH DESCRIPTION
+This is the manual of our simple shell.
+It reads a command and runs it.
+.SH EXAMPLES
+($) /bin/ls \-l
+.SH AUTHORS
+Sara Khalid and Louay Asirithis is the manual
