@@ -1,32 +1,44 @@
+
 #include "shell.h"
 
 /**
- * run_command - runs a command in a child process
- * @args: the command and its arguments
- * @name: name of the shell program
- * @count: number of the current line
+ * run_command - execute a command in a child process
+ * @args: command and arguments
+ * @name: shell program name
+ * @count: current input line number
  *
- * Return: exit status of the command
+ * Return: command exit status
  */
 int run_command(char **args, char *name, int count)
 {
 	pid_t pid;
-	int status = 0;
+	int status;
 
 	pid = fork();
-	if (pid == -1)
-	{
+	if (pid == -1) {
 		perror(name);
 		return (1);
 	}
-	if (pid == 0)
-	{
+	if (pid == 0) {
 		execve(args[0], args, environ);
-		fprintf(stderr, "%s: %d: %s: not found\n", name, count, args[0]);
+		if (errno == EACCES) {
+			fprintf(stderr, "%s: %d: %s: Permission denied\n", name,
+				count, args[0]);
+			_exit(126);
+		}
+		fprintf(stderr, "%s: %d: %s: not found\n", name, count,
+			args[0]);
 		_exit(127);
 	}
-	waitpid(pid, &status, 0);
+	while (waitpid(pid, &status, 0) == -1) {
+		if (errno != EINTR) {
+			perror(name);
+			return (1);
+		}
+	}
 	if (WIFEXITED(status))
 		return (WEXITSTATUS(status));
-	return (128 + WTERMSIG(status));
+	if (WIFSIGNALED(status))
+		return (128 + WTERMSIG(status));
+	return (1);
 }
