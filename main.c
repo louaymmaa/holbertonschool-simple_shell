@@ -1,44 +1,39 @@
-#include <stddef.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <stdlib.h>
-int main()
+
+#include "shell.h"
+
+/**
+ * main - simple UNIX command line interpreter
+ * @ac: argument count
+ * @av: argument vector
+ *
+ * Return: status of the last command
+ */
+int main(int ac, char **av)
 {
-	int inactive_or_non;
-	char *line;
-	size_t line_buffer_len;
+	char *line = NULL;
+	size_t len = 0;
 	ssize_t input_read;
-	pid_t child_is_created;
-	char *argv[2];
-	extern char **environ;
+	char *args[2];
+	int count = 0, status = 0;
+
+	(void)ac;
 	while (1) {
-		if (isatty(STDIN_FILENO) == 1) {
-			printf("prompt");
+		if (isatty(STDIN_FILENO)) {
+			printf("($) ");
+			fflush(stdout);
 		}
-		line = NULL;
-		line_buffer_len = 0;
-		input_read = getline(&line, &line_buffer_len, stdin);
-		if (input_read == -1) { // this is EOF
-			printf("this is EOF or error");
+		input_read = getline(&line, &len, stdin);
+		if (input_read == -1)
 			break;
-		}
-		if (line[input_read - 1] == '\n') {
+		count++;
+		if (line[input_read - 1] == '\n')
 			line[input_read - 1] = '\0';
-		}
-		if (access(line, X_OK) == -1) {
-			perror("access");
-		} else if (access(line, X_OK) == 0) {
-			child_is_created = fork();
-			if (child_is_created < 0) {
-				perror("fork");
-			} else if (child_is_created == 0) {
-				argv[0] = line;
-				argv[1] = NULL;
-				execve(line, argv, environ);
-			}
-			free(line);
-			exit(EXIT_FAILURE);
-		}
-		return 0;
+		if (line[0] == '\0')
+			continue;
+		args[0] = line;
+		args[1] = NULL;
+		status = run_command(args, av[0], count);
 	}
+	free(line);
+	return (status);
 }
