@@ -11,9 +11,8 @@
 int main(int ac, char **av)
 {
 	char *line = NULL;
+	char **args;
 	size_t len = 0;
-	ssize_t input_read;
-	char *args[2];
 	int count = 0, status = 0;
 
 	(void)ac;
@@ -24,17 +23,19 @@ int main(int ac, char **av)
 			printf("($) ");
 			fflush(stdout);
 		}
-		input_read = getline(&line, &len, stdin);
-		if (input_read == -1)
+		if (getline(&line, &len, stdin) == -1)
 			break;
 		count++;
-		if (line[input_read - 1] == '\n')
-			line[input_read - 1] = '\0';
-		if (line[0] == '\0')
-			continue;
-		args[0] = line;
-		args[1] = NULL;
-		status = run_command(args, av[0], count);
+		args = parse_line(line);
+		if (args == NULL)
+		{
+			perror(av[0]);
+			free(line);
+			return (1);
+		}
+		if (args[0] != NULL)
+			status = run_command(args, av[0], count);
+		free(args);
 	}
 	free(line);
 	return (status);

@@ -1,3 +1,4 @@
+
 #ifndef SHELL_H
 #define SHELL_H
 
@@ -10,9 +11,8 @@
 #include <errno.h>
 
 extern char **environ;
-#define MAX_ARGS 1024
 
-void split_line(char *line, char **args);
+char **parse_line(char *line);
 int run_command(char **args, char *name, int count);
 
 #endif /* SHELL_H */
