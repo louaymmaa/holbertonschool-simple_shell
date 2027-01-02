@@ -1,12 +1,33 @@
-.TH HSH 1
+.TH SIMPLE_SHELL 1 "January 2027" "1.0" "User Commands"
 .SH NAME
-hsh \- simple UNIX command interpreter
+simple_shell \- a simple UNIX command interpreter
 .SH SYNOPSIS
-.B hsh
+.B ./hsh
 .SH DESCRIPTION
-This is the manual of our simple shell.
-It reads a command and runs it.
+Simple Shell is a basic command-line interpreter written in C.
+It reads commands from standard input and executes them.
+It supports interactive and non-interactive modes.
+.SH FEATURES
+.IP \(bu 2
+Execute commands with arguments.
+.IP \(bu 2
+Search for executables using PATH.
+.IP \(bu 2
+Handle errors and end-of-file.
+.SH BUILTINS
+.TP
+.B exit
+Terminate the shell.
+.TP
+.B env
+Display the current environment variables.
 .SH EXAMPLES
-($) /bin/ls \-l
+.B ./hsh
+.PP
+.B echo "ls -l" | ./hsh
+.SH EXIT STATUS
+Returns the exit status of the last executed command.
+.SH LIMITATIONS
+Pipes, redirections and advanced quoting are not supported.
 .SH AUTHORS
-Sara Khalid and Louay Asirithis is the manual
+See the AUTHORS file.

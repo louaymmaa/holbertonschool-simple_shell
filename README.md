@@ -1,21 +1,64 @@
-# holbertonschool-simple_shell
+# Simple Shell
 
-This is the README of our simple shell project.
-It is a small program written in C that reads a command and runs it.
+A simple UNIX command-line interpreter written in C as part of the Holberton School curriculum.
 
-## How to compile
+## Description
 
-```
+This project implements a basic shell that reads user commands, searches for executables, creates child processes, and executes commands.
+
+## Features
+
+- Interactive and non-interactive modes.
+- Execution of commands with arguments.
+- PATH environment variable handling.
+- Error handling.
+- End-of-file handling (Ctrl+D).
+- Built-in commands: `exit` and `env`.
+
+## Compilation
+
+```bash
 gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c -o hsh
 ```
 
-## How to use
+## Usage
 
+Interactive mode:
+
+```bash
+./hsh
 ```
-$ ./hsh
-($) /bin/ls -l
+
+Non-interactive mode:
+
+```bash
+echo "ls -l" | ./hsh
 ```
+
+## Built-in Commands
+
+| Command | Description |
+|---|---|
+| `exit` | Terminates the shell. |
+| `env` | Prints the current environment variables. |
+
+## Project Files
+
+| File | Description |
+|---|---|
+| `main.c` | Main shell loop and command handling. |
+| `parse.c` | Input parsing and tokenization. |
+| `execute.c` | Process creation and command execution. |
+| `path.c` | Executable lookup using PATH. |
+| `builtins.c` | Built-in command implementation. |
+| `shell.h` | Header file and function prototypes. |
+| `man_1_simple_shell` | Shell manual page. |
+| `AUTHORS` | Project contributors. |
+
+## Limitations
+
+The shell does not support pipes, redirections, command chaining, or advanced quoting.
 
 ## Authors
 
-Sara Khalid and Louay Asiri
+See the AUTHORS file.
