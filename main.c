@@ -17,8 +17,10 @@ int main(int ac, char **av)
 	int count = 0, status = 0;
 
 	(void)ac;
-	while (1) {
-		if (isatty(STDIN_FILENO)) {
+	while (1)
+	{
+		if (isatty(STDIN_FILENO))
+		{
 			printf("($) ");
 			fflush(stdout);
 		}

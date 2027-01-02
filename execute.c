@@ -15,13 +15,16 @@ int run_command(char **args, char *name, int count)
 	int status;
 
 	pid = fork();
-	if (pid == -1) {
+	if (pid == -1)
+	{
 		perror(name);
 		return (1);
 	}
-	if (pid == 0) {
+	if (pid == 0)
+	{
 		execve(args[0], args, environ);
-		if (errno == EACCES) {
+		if (errno == EACCES)
+		{
 			fprintf(stderr, "%s: %d: %s: Permission denied\n", name,
 				count, args[0]);
 			_exit(126);
@@ -30,8 +33,10 @@ int run_command(char **args, char *name, int count)
 			args[0]);
 		_exit(127);
 	}
-	while (waitpid(pid, &status, 0) == -1) {
-		if (errno != EINTR) {
+	while (waitpid(pid, &status, 0) == -1)
+	{
+		if (errno != EINTR)
+		{
 			perror(name);
 			return (1);
 		}
